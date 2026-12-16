@@ -1,0 +1,5 @@
+{"event": "request", "provider": "openrouter", "model": "nvidia/nemotron-3.5-lightning:free"}
+{"event": "model_call", "model": "nvidia/nemotron-3.5-lightning:free", "available": ["direct", "corridors", "widest", "roadmap"], "retry": 0}
+{"event": "decision", "tool": "roadmap", "changes": {"preference": "shortest"}}
+{"event": "constraints", "scene": {"id": "C", "bounds": {"min": [0.0, 0.0, 0.0], "max": [10.0, 10.0, 10.0]}, "start": [1.0, 5.0, 2.0], "goal": [9.0, 5.0, 2.0], "max_altitude": 9.0, "max_distance": 30.0, "clearance": 0.5, "obstacles": [{"min": [4.0, 0.0, 0.0], "max": [6.0, 10.0, 10.0], "id": "wall"}], "preference": "shortest"}}
+{"event": "result", "status": "infeasible", "attempts": 0, "decision": {"kind": "proven", "reason": "Every route must cross x=5 m. Obstacle wall blocks the entire allowed cross-section at 0.5 m required clearance."}}

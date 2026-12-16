@@ -1,0 +1,47 @@
+{"event": "request", "provider": "openrouter", "model": "nvidia/nemotron-3.5-lightning:free"}
+{"event": "model_call", "model": "nvidia/nemotron-3.5-lightning:free", "available": ["direct", "corridors", "widest", "roadmap"], "retry": 0}
+{"event": "decision", "tool": "widest", "changes": {"preference": "clearance"}}
+{"event": "constraints", "scene": {"id": "A", "bounds": {"min": [0.0, 0.0, 0.0], "max": [10.0, 10.0, 10.0]}, "start": [1.0, 5.0, 2.0], "goal": [9.0, 5.0, 2.0], "max_altitude": 4.0, "max_distance": 30.0, "clearance": 0.5, "obstacles": [{"min": [4.0, 3.0, 0.0], "max": [6.0, 7.0, 5.0], "id": "O1"}, {"min": [4.0, 0.0, 0.0], "max": [6.0, 2.0, 9.0], "id": "O2"}], "preference": "clearance"}}
+{"event": "tool_call", "tool": "widest", "attempt": 1, "retry": 0, "refinement": 0}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 0 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 0.0, 2.0], [9.0, 0.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 0.0, 2.0], [6.5, 0.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.70184326171875, 0.0, 2.0], [6.29815673828125, 0.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 0 violates clearance (0.298157 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 1.0, 2.0], [9.0, 1.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 1.0, 2.0], [6.5, 1.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.736236572265625, 1.0, 2.0], [6.263763427734375, 1.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 0 violates clearance (0.263763 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 2.5, 2.0], [9.0, 2.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 2.5, 2.0], [6.5, 2.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.80975341796875, 2.5, 2.0], [6.19024658203125, 2.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 5.0, 2.0], [6.5, 5.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 7.5, 2.0], [9.0, 7.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 7.5, 2.0], [6.5, 7.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.80975341796875, 7.5, 2.0], [6.19024658203125, 7.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 8.5, 2.0], [9.0, 8.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 8.5, 2.0], [6.5, 8.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.757354736328125, 8.5, 2.0], [6.242645263671875, 8.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 10.0, 2.0], [9.0, 10.0, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 10.0, 2.0], [6.5, 10.0, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.70184326171875, 10.0, 2.0], [6.29815673828125, 10.0, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 0.0, 2.0], [7.75, 0.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 1.0, 2.0], [7.75, 1.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 1.25, 2.0], [9.0, 1.25, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 1.25, 2.0], [7.75, 1.25, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 2.5, 2.0], [7.75, 2.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 3.75, 2.0], [9.0, 3.75, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 3.75, 2.0], [7.75, 3.75, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 5.0, 2.0], [7.75, 5.0, 2.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 8.5, 2.0], [7.75, 8.5, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 8.75, 2.0], [9.0, 8.75, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 8.75, 2.0], [7.75, 8.75, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 10.0, 2.0], [7.75, 10.0, 2.0], [9.0, 5.0, 2.0]], "valid": true, "reason": "valid"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 5.0, 0.0], [9.0, 5.0, 0.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 5.0, 0.0], [6.5, 5.0, 0.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.8416748046875, 5.0, 0.0], [6.1583251953125, 5.0, 0.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 0 violates clearance (0.158325 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [1.0, 5.0, 4.0], [9.0, 5.0, 4.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.5, 5.0, 4.0], [6.5, 5.0, 4.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [3.8416748046875, 5.0, 4.0], [6.1583251953125, 5.0, 4.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 0 violates clearance (0.158325 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 5.0, 0.0], [7.75, 5.0, 0.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "validation", "attempt": 1, "waypoints": [[1.0, 5.0, 2.0], [2.25, 5.0, 4.0], [7.75, 5.0, 4.0], [9.0, 5.0, 2.0]], "valid": false, "reason": "segment 1 violates clearance (0 m)"}
+{"event": "summary", "outcome": "widest: 40 candidates, 23 rejected, 3 distinct valid routes in total"}
+{"event": "result", "status": "ok", "attempts": 1, "decision": "Recommend rank 1 by greatest minimum clearance among selected routes (18.000 m long, 3.000 m minimum clearance)."}

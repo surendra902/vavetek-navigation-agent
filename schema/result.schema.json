@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provisional result contract reconstructed from assignment sections 4 and 5",
+  "$defs": {
+    "route": {
+      "type": "object",
+      "properties": {
+        "rank": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "waypoints": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 2,
+          "maxItems": 30
+        },
+        "length_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_clearance_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rank",
+        "waypoints",
+        "length_m",
+        "min_clearance_m"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "infeasible",
+        "not_found",
+        "error"
+      ]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      },
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "properties": {
+            "rank": {
+              "const": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "rank": {
+              "const": 2
+            }
+          }
+        },
+        {
+          "properties": {
+            "rank": {
+              "const": 3
+            }
+          }
+        }
+      ]
+    },
+    "preference": {
+      "enum": [
+        "shortest",
+        "clearance"
+      ]
+    },
+    "recommended_rank": {
+      "const": 1
+    },
+    "recommendation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shortfall": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "proven",
+            "budget_exhausted"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "status",
+    "attempts",
+    "routes"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "routes": {
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "shortfall": false,
+        "error": false,
+        "attempts": {
+          "minimum": 1
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "routes",
+        "preference",
+        "recommendation",
+        "recommended_rank"
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "partial"
+        },
+        "routes": {
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "error": false,
+        "attempts": {
+          "minimum": 1
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "routes",
+        "preference",
+        "recommendation",
+        "recommended_rank",
+        "shortfall"
+      ],
+      "if": {
+        "properties": {
+          "shortfall": {
+            "properties": {
+              "kind": {
+                "const": "budget_exhausted"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "attempts": {
+            "const": 12
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "infeasible"
+        },
+        "routes": {
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "recommended_rank": false,
+        "recommendation": false,
+        "error": false,
+        "shortfall": {
+          "properties": {
+            "kind": {
+              "const": "proven"
+            }
+          }
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "routes",
+        "preference",
+        "shortfall"
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "not_found"
+        },
+        "routes": {
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "recommended_rank": false,
+        "recommendation": false,
+        "error": false,
+        "shortfall": {
+          "properties": {
+            "kind": {
+              "const": "budget_exhausted"
+            }
+          }
+        },
+        "attempts": {
+          "const": 12
+        }
+      },
+      "required": [
+        "status",
+        "attempts",
+        "routes",
+        "preference",
+        "shortfall"
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "routes": {
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "preference": false,
+        "recommended_rank": false,
+        "recommendation": false,
+        "shortfall": false
+      },
+      "required": [
+        "status",
+        "attempts",
+        "routes",
+        "error"
+      ]
+    }
+  ]
+}

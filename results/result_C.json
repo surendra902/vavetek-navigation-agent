@@ -1,0 +1,10 @@
+{
+  "status": "infeasible",
+  "routes": [],
+  "shortfall": {
+    "kind": "proven",
+    "reason": "Every route must cross x=5 m. Obstacle wall blocks the entire allowed cross-section at 0.5 m required clearance."
+  },
+  "attempts": 0,
+  "preference": "shortest"
+}
